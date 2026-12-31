@@ -887,6 +887,19 @@ label.f > span{line-height:1.25}
 #days i.no{background:var(--line);min-height:3px;opacity:.65}
 #days i:hover{transform:scaleY(1.06);filter:brightness(1.12)}
 #dayTip{min-height:20px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.prac-break{
+ margin:18px 0 8px;
+ padding:14px;
+ border-radius:14px;
+ background:var(--surface-hi);
+ border:1px solid var(--line);
+ display:grid;
+ gap:10px;
+}
+.pb-row{display:grid;gap:4px}
+.pb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14.5px}
+.pb-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.pb-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-hi))}
 
 #log ul{list-style:none;padding:0;margin:16px 0 0}
 #log li{
@@ -2285,6 +2298,13 @@ function logUI(){
  const dayObjs=[...Array(28)].map((_,i)=>{const d=day(27-i);const m=Math.round((by[dk(d)]||0)*10)/10;return{d,m,lbl:d.toLocaleDateString([],{month:'short',day:'numeric'})}});
  const mx=Math.max(...dayObjs.map(x=>x.m),1);
  const wk=Math.round(dayObjs.slice(-7).reduce((x,y)=>x+y.m,0));
+ const fmtDur=m=>{const t=Math.round(m);if(t>=60){const h=t/60|0,r=t%60;return r?`${h}h ${r}m`:`${h}h`}return `${t} ${pl(t,'min','min')}`};
+ const byPrac={};
+ Object.values(log).forEach(s=>{const k=s.name||'Sitting';byPrac[k]=byPrac[k]||{m:0,c:0};byPrac[k].m+=s.min;byPrac[k].c++});
+ const pStats=Object.entries(byPrac).sort((x,y)=>y[1].m-x[1].m);
+ const maxPM=Math.max(pStats[0]?.[1].m||1,1);
+ const pracBreakHTML=pStats.length?`<div class="prac-break"><h3 style="margin:0 0 2px">Time by practice</h3>${pStats.map(([name,st])=>`<div class="pb-row"><div class="pb-top"><strong style="font-weight:500">${esc(name)}</strong><span class="dim"><b style="color:var(--gold);font-weight:500">${fmtDur(st.m)}</b> &middot; ${st.c} ${pl(st.c,'sitting','sittings')}</span></div><div class="pb-bar"><i style="width:${Math.max(4,st.m/maxPM*100).toFixed(1)}%"></i></div></div>`).join('')}</div>`:'';
+
  $('logbody').innerHTML=`<div class="sum">
    <span><b>${best}</b>${pl(best,'day','days')}, longest run</span>
    <span><b>${wk.toLocaleString()}</b>${pl(wk,'minute','minutes')} in 7 days</span>
@@ -2293,7 +2313,7 @@ function logUI(){
   <div id="daysWrap">
    <div id="days" role="img" aria-label="Minutes per day, last 28 days">${dayObjs.map((x,i)=>`<i data-di="${i}" class="${x.m?'':'no'}" style="height:${x.m?Math.max(10,x.m/mx*100):4}%" title="${x.lbl}: ${x.m} ${pl(x.m,'minute','minutes')}"></i>`).join('')}</div>
    <div id="dayTip"><span class="micro">Last 28 days, ending today</span><span class="micro" id="dayTipVal"></span></div>
-  </div>
+  </div>${pracBreakHTML}
   <ul>${a.slice(0,20).map(([id,s])=>`<li>
    <span><strong style="font-weight:500">${esc(s.name)}</strong> &middot; ${s.min} ${pl(s.min,'min','min')}${s.count?` &middot; ${+s.count} ${pl(+s.count,'rep','reps')}`:''}
     <br><span class="dim">${new Date(s.at).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</span>
