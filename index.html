@@ -1988,7 +1988,7 @@ function acts(){
   const isLast=q>=0&&(!st||st.i>=now().stages.length-1);
   a.innerHTML=`<button class="go" data-a="pause">${S.paused?'Resume':'Pause'}</button>`
    +(hasSkip?`<button data-a="skip"${S.paused||isLast?' disabled':''}>${q<0?'Start now':'Next phase'}</button>`:'')
-   +`<button data-a="cyclevoice">Voice: ${narrator==='off'?'Off':(narrator==='amma'?'Amma':'Baba')}</button>`
+   +`<button data-a="cyclevoice">Voice: ${narrator==='off'?'Off':(narrator==='amma'?'Magi':'Baba')}</button>`
    +`<button data-a="clock">${hideClock?'Show time':'Hide time'}</button>`
    +`<button data-a="end"${armed==='end'?' class="armed"':''}>${armed==='end'?'Tap again to end':'End'}</button>`
    +`<div id="vol"><button id="muteBtn" data-a="mute" aria-label="${muted?'Unmute':'Mute'}">${muted?VOL_OFF:VOL_ON}</button><input type="range" id="volr" min="0" max="100" value="${vol}" aria-label="Volume"></div>`;
@@ -2205,13 +2205,13 @@ function mixUI(){
 
  const voiceBox=`<div class="sync-card" style="margin:0 0 18px">
    <div class="sync-head">
-    <strong style="font-size:15px">Guided voice &middot; Amma &amp; Baba</strong>
-    ${narrator!=='off'?`<button class="subtle" data-a="pvvoice" style="min-height:34px;padding:3px 12px;font-size:13.5px;white-space:nowrap">${PL} Hear ${narrator==='amma'?'Amma':'Baba'}</button>`:''}
+    <strong style="font-size:15px">Guided voice &middot; Magi &amp; Baba</strong>
+    ${narrator!=='off'?`<button class="subtle" data-a="pvvoice" style="min-height:34px;padding:3px 12px;font-size:13.5px;white-space:nowrap">${PL} Hear ${narrator==='amma'?'Magi':'Baba'}</button>`:''}
    </div>
    <p class="dim">Warm studio-recorded yogi narration plays gently after each bell and ducks background sounds automatically.</p>
    <div class="row" role="group" aria-label="Narrator voice">
     <button data-nar="off" aria-pressed="${narrator==='off'}" style="flex:1;min-height:38px">Off</button>
-    <button data-nar="amma" aria-pressed="${narrator==='amma'}" style="flex:1;min-height:38px">Amma (Female)</button>
+    <button data-nar="amma" aria-pressed="${narrator==='amma'}" style="flex:1;min-height:38px">Magi (Female)</button>
     <button data-nar="baba" aria-pressed="${narrator==='baba'}" style="flex:1;min-height:38px">Baba (Male)</button>
    </div>
   </div>`;
