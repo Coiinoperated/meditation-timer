@@ -1,6 +1,6 @@
 # Meditation timer
 
-A personal meditation timer with a 108-bead mala, 10 practices (Isha Kriya, Mantra, Chakra, Metta, Body release, Nadi Shuddhi, Chit Shakti, Aum chanting, Breath, Open sitting), interactive visual bell carousel, synthesized bells & ambient soundscapes, 6 chanting styles, and offline PWA support.
+A personal meditation timer with a 108-bead mala, 10 practices (Yogic Kriya, Mantra, Chakra, Metta, Body release, Nadi Shuddhi, Sankalpa Intention, Aum chanting, Breath, Open sitting), interactive visual bell carousel, synthesized bells & ambient soundscapes, 6 chanting styles, and offline PWA support.
 
 One static HTML file, no build step. Practices, sittings, and added recordings stay private in your browser by default.
 

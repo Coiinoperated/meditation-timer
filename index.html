@@ -1275,25 +1275,25 @@ function bellSVG(id,pfx='b'){
  }
 }
 const PRE={
- isha:base({name:'Isha Kriya',kind:'isha',phase:{s:'high',x:1},stages:[{n:'Breath and thought',m:8,c:'Breathing in: I am not the body. Breathing out: I am not even the mind.'},{n:'Aaa, seven times',m:2,c:'Mouth open, sound from just below the navel, a full breath out each time.',syl:'aa'},{n:'Sit',m:5,c:'Face slightly upturned, a mild focus between the eyebrows. Simply sit.'}]}),
+ isha:base({name:'Yogic Kriya',kind:'isha',phase:{s:'high',x:1},stages:[{n:'Breath and thought',m:8,c:'Breathing in: I am not the body. Breathing out: I am not even the mind.'},{n:'Aaa, seven times',m:2,c:'Mouth open, sound from just below the navel, a full breath out each time.',syl:'aa'},{n:'Sit',m:5,c:'Face slightly upturned, a mild focus between the eyebrows. Simply sit.'}]}),
  mantra:base({name:'Mantra',kind:'mantra',mantra:'Om Namah Shivaya',stages:[{n:'Mantra',m:20,c:''}],bells:[{k:'every',m:5,s:'high',x:1}],mix:{tanpura:45,chant:55}}),
  chakra:base({name:'Chakra',kind:'chakra',stages:CH.map((c,i)=>({n:c[0],m:3,c:c[6],ch:i})),mix:{tanpura:40,chant:50,river:20}}),
  metta:base({name:'Metta',kind:'metta',mettaSet:'classic',phase:{s:'chime',x:1},stages:METTA_SETS.classic.stages.map(([n,c])=>({n,m:4,c})),mix:{bowls:35,harm:28,shanti:30}}),
  body:base({name:'Body release',kind:'body',phase:{s:'high',x:1},stages:BODY_STAGES.map(([n,c])=>({n,m:2,c})),mix:{ocean:28,bowls:24}}),
  nadi:base({name:'Nadi Shuddhi',kind:'nadi',br:[4,2,4,2],phase:{s:'tingsha',x:1},stages:[{n:'Alternate nostril breath',m:5,c:'Thumb closes right nostril to breathe in left; ring finger closes left to breathe out right, then reverse.'},{n:'Quiet stillness',m:2,c:'Rest both hands open on your thighs. Observe the balanced breath settling naturally.'}],mix:{river:25,breath:40}}),
- chit:base({name:'Chit Shakti',kind:'chit',chitFocus:'peace',phase:{s:'high',x:1},stages:[{n:'Still the body',m:3,c:'Sit with spine comfortably erect, palms upturned on thighs. Let the breath become unhurried.'},{n:'Hold the intention',m:8,c:CHIT_SETS.peace.cue},{n:'Rest in gratitude',m:4,c:'Drop all mental effort. Keep a mild upturned gaze between the eyebrows and simply absorb.'}],mix:{tanpura:35,flute:24}}),
+ chit:base({name:'Sankalpa Intention',kind:'chit',chitFocus:'peace',phase:{s:'high',x:1},stages:[{n:'Still the body',m:3,c:'Sit with spine comfortably erect, palms upturned on thighs. Let the breath become unhurried.'},{n:'Hold the intention',m:8,c:CHIT_SETS.peace.cue},{n:'Rest in gratitude',m:4,c:'Drop all mental effort. Keep a mild upturned gaze between the eyebrows and simply absorb.'}],mix:{tanpura:35,flute:24}}),
  aum:base({name:'Aum chanting',kind:'aum',phase:{s:'high',x:1},stages:[{n:'A · U · M resonance',m:8,c:'Open mouth for Aaa from the navel, round lips for Ooo in the chest, close lips for Mmm humming in the head.'},{n:'Silent absorption',m:4,c:'Sit completely still with palms upturned, feeling the subtle vibration settle across the body.'}],mix:{tanpura:42,om:50}}),
  breath:base({name:'Breath',kind:'breath',br:[4,4,6,2],stages:[{n:'Breath',m:10,c:''}],mix:{breath:50,ocean:25}}),
  open:base({name:'Open sitting',kind:'open',stages:[{n:'Sit',m:20,c:'Nothing to do.'}],bells:[{k:'every',m:10,s:'high',x:1}],mix:{river:45}})
 };
 const ABOUT={
- isha:'The free Isha Kriya: 7 to 11 minutes of breath with thought, seven Aaa sounds, then 5 minutes or more of sitting. The seated phase takes up any extra time. For kriyas you learned at a program, use Open sitting and add your own phases.',
+ isha:'A structured yogic kriya: 7 to 11 minutes of breath with thought, seven Aaa sounds, then 5 minutes or more of quiet sitting. The seated phase takes up any extra time.',
  mantra:'Repeat silently, aloud, or with the choir. During the sitting, tap the mala to count repetitions, 108 to a round.',
  chakra:'Seven centres from root to crown, each with its seed sound, colour and pitch. The crown is silent. Changing the total shares the time equally.',
  metta:'Loving-kindness meditation moving outward in five circles — from yourself, to a loved one, a neutral person, a difficult person, and all beings everywhere.',
  body:'Progressive tense-and-release body scan moving upward from feet and calves through torso, arms, and face to release held muscular tension.',
  nadi:'Alternate-nostril balancing breath (Upa-Yoga pranayama). Follow the left and right arcs gently, finishing with quiet seated integration.',
- chit:'Guided Chit Shakti visualization practice: quiet the body, vividly hold an intention for Peace, Love, Health, or Success, then rest in gratitude.',
+ chit:'Guided Sankalpa intention practice: quiet the body, vividly hold an intention for Peace, Love, Health, or Success, then rest in gratitude.',
  aum:'Publicly taught Aumkar resonance: slow, full vocalization of Aaa (navel), Ooo (chest), and Mmm (head), followed by silent absorption.',
  breath:'The circle opens as you breathe in and closes as you breathe out. The breath sound lets you follow with your eyes closed.',
  open:'A plain timer with bells. Add phases and optional cues if you want them.',
@@ -2064,7 +2064,7 @@ function pickUI(){
  }
  if(p.kind==='chit'){
   const cf=p.chitFocus||'peace';
-  h=`<div style="margin-top:14px"><span class="dim" style="display:block;margin-bottom:6px">Chit Shakti focus</span><div class="row">${Object.entries(CHIT_SETS).map(([k,v])=>`<button data-cset="${k}" aria-pressed="${k===cf}" style="min-height:36px;padding:4px 13px;font-size:14px">${esc(v.name)}</button>`).join('')}</div></div>`;
+  h=`<div style="margin-top:14px"><span class="dim" style="display:block;margin-bottom:6px">Sankalpa focus</span><div class="row">${Object.entries(CHIT_SETS).map(([k,v])=>`<button data-cset="${k}" aria-pressed="${k===cf}" style="min-height:36px;padding:4px 13px;font-size:14px">${esc(v.name)}</button>`).join('')}</div></div>`;
  }
  if(p.kind==='breath'||p.kind==='nadi'){
   const curPat=p.br.join('-');
