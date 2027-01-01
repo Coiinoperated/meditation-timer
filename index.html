@@ -2525,8 +2525,23 @@ document.addEventListener('change',async e=>{
   const f=t.files[0];if(!f)return;
   try{
    const data=JSON.parse(await f.text());
-   if(data.practices&&typeof data.practices==='object')Object.assign(P,data.practices);
-   if(data.log&&typeof data.log==='object')Object.assign(log,data.log);
+   if(data&&typeof data==='object'){
+    if(data.practices&&typeof data.practices==='object'){
+     for(const [k,v] of Object.entries(data.practices)){
+      if(k==='__proto__'||k==='constructor'||k==='prototype')continue;
+      const safe=sanitizeSharedPractice(v);
+      if(safe)P[k]=safe;
+     }
+    }
+    if(data.log&&typeof data.log==='object'){
+     for(const [k,v] of Object.entries(data.log)){
+      if(k==='__proto__'||k==='constructor'||k==='prototype')continue;
+      if(v&&typeof v==='object'&&Number.isFinite(+v.min)&&+v.min>0){
+       log[k]={at:Number.isFinite(+v.at)?+v.at:Date.now(),name:String(v.name||'Sitting').slice(0,80),min:clamp(+v.min,0.1,1440),count:Number.isFinite(+v.count)?clamp(+v.count,0,10000):0,note:typeof v.note==='string'?v.note.slice(0,500):''};
+      }
+     }
+    }
+   }
    save();all();$('say').textContent='Backup imported.';
   }catch{$('say').textContent='Could not read that backup file.'}
   t.value='';return;
@@ -2549,20 +2564,54 @@ addEventListener('keydown',e=>{
  }
 });
 
-/* Import shared practice from #share=... URL */
+/* Strictly sanitize any external shared/imported practice object so malformed URLs can NEVER break the app */
+function sanitizeSharedPractice(obj){
+ if(!obj||typeof obj!=='object'||Array.isArray(obj))return null;
+ const ALLOWED_KINDS=new Set(['isha','mantra','chakra','metta','body','nadi','chit','aum','breath','open']);
+ const name=typeof obj.name==='string'?obj.name.trim().slice(0,60):'';
+ if(!name||!Array.isArray(obj.stages)||!obj.stages.length)return null;
+ const stages=obj.stages.slice(0,12).map(st=>({
+  n:typeof st?.n==='string'&&st.n.trim()?st.n.trim().slice(0,60):'Phase',
+  m:Number.isFinite(+st?.m)?clamp(+st.m,0.5,180):5,
+  c:typeof st?.c==='string'?st.c.slice(0,220):''
+ }));
+ const kind=ALLOWED_KINDS.has(obj.kind)?obj.kind:'open';
+ const cleanBell=(b,fb)=>({s:BELL_KEYS.includes(b?.s)?b.s:fb.s,x:Number.isFinite(+b?.x)?clamp(Math.round(+b.x),1,5):fb.x});
+ const mix={};
+ if(obj.mix&&typeof obj.mix==='object'&&!Array.isArray(obj.mix)){
+  const validLayers=new Set(LAYERS.flatMap(([,o])=>Object.keys(o)));
+  for(const [k,v] of Object.entries(obj.mix)){
+   if(validLayers.has(k)&&Number.isFinite(+v))mix[k]=clamp(+v,0,100);
+  }
+ }
+ return base({
+  name,kind,stages,
+  prep:Number.isFinite(+obj.prep)?clamp(Math.round(+obj.prep),0,60):10,
+  start:cleanBell(obj.start,{s:'bowl',x:3}),
+  phase:cleanBell(obj.phase,{s:'high',x:1}),
+  end:cleanBell(obj.end,{s:'deep',x:3}),
+  mix
+ });
+}
+
+/* Import shared practice from #share=... URL (sanitized & confirmed so untrusted links cannot corrupt storage) */
 (function checkShare(){
  if(!location.hash.startsWith('#share='))return;
  try{
   const raw=location.hash.slice(7).replace(/-/g,'+').replace(/_/g,'/');
+  if(raw.length>8192){history.replaceState(null,'',location.pathname+location.search);return}
   const obj=JSON.parse(decodeURIComponent(escape(atob(raw))));
-  if(obj&&obj.name&&Array.isArray(obj.stages)&&obj.stages.length){
+  const clean=sanitizeSharedPractice(obj);
+  history.replaceState(null,'',location.pathname+location.search);
+  if(clean&&confirm(`Import shared practice “${clean.name}”?`)){
    const id='u'+uid();
-   P[id]=base(obj);
+   P[id]=clean;
    cur=id;wr('cur',cur);save();
-   history.replaceState(null,'',location.pathname+location.search);
    setTimeout(()=>{$('say').textContent=`Imported shared practice “${P[id].name}”.`},100);
   }
- }catch{}
+ }catch{
+  history.replaceState(null,'',location.pathname+location.search);
+ }
 })();
 
 applyTheme(theme);
